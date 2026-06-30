@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640">
+  <defs>
+    <marker id="arrow" viewBox="0 0 32 18" refX="5" refY="9" markerWidth="32" markerHeight="18" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 3 L 32 9 L 0 15 z" fill="#111"/>
+    </marker>
+    <marker id="red-arrow" viewBox="0 0 34 20" refX="5" refY="10" markerWidth="34" markerHeight="20" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 4 L 34 10 L 0 16 z" fill="#cc0000"/>
+    </marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; fill: #111; }
+      .box { stroke: #111; stroke-width: 3; rx: 5; }
+      .label { font-size: 26px; font-weight: 700; }
+      .small { font-size: 21px; }
+      .tiny { font-size: 18px; fill: #666; }
+      .formula { font-size: 23px; font-weight: 700; }
+      .arrow { stroke: #111; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .bad { stroke: #cc0000; stroke-width: 5; fill: none; marker-end: url(#red-arrow); }
+      .thin { stroke: #111; stroke-width: 3; fill: none; }
+      .dash { stroke: #777; stroke-width: 3; stroke-dasharray: 9 8; fill: none; }
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#eeeeee"/>
+
+  <line x1="590" y1="25" x2="590" y2="610" stroke="#777" stroke-width="3" stroke-dasharray="9 8"/>
+  <line x1="55" y1="72" x2="1165" y2="72" stroke="#777" stroke-width="3" stroke-dasharray="9 8"/>
+
+  <text class="label" x="300" y="55" text-anchor="middle">BIP-340 (Taproot)</text>
+  <text class="label" x="920" y="55" text-anchor="middle">EC recovery (the proposal)</text>
+
+  <rect class="box" x="75" y="100" width="450" height="82" fill="#ffffff"/>
+  <text class="small" x="105" y="134">Plain Schnorr is vulnerable:</text>
+  <text class="formula" x="300" y="166" text-anchor="middle">e = H(R || m)</text>
+
+  <path class="bad" d="M300 188 V223"/>
+
+  <rect class="box" x="75" y="250" width="450" height="110" fill="#ffcccc"/>
+  <text class="small" x="300" y="286" text-anchor="middle">Related-key trick</text>
+  <text class="formula" x="300" y="324" text-anchor="middle">P' = P + a⋅G</text>
+  <text class="formula" x="300" y="352" text-anchor="middle">s' = s + a⋅e</text>
+
+  <path class="arrow" d="M300 366 V404"/>
+
+  <rect class="box" x="75" y="428" width="450" height="84" fill="#fff830"/>
+  <text class="small" x="105" y="461">BIP-340 fix: key prefixing</text>
+  <text class="formula" x="300" y="494" text-anchor="middle">e = H(R || P || m)</text>
+
+  <text class="small" x="300" y="575" text-anchor="middle">P is signed into the challenge.</text>
+  <text class="small" x="300" y="603" text-anchor="middle">That is why BIP-340 does not allow key recovery.</text>
+
+  <rect class="box" x="830" y="85" width="180" height="62" fill="#fff830"/>
+  <text class="label" x="920" y="124" text-anchor="middle">root q</text>
+
+  <path class="thin" d="M920 147 C920 190 765 198 765 240"/>
+  <path class="thin" d="M920 147 C920 190 1075 198 1075 240"/>
+
+  <rect class="box" x="655" y="240" width="220" height="78" fill="#74ff00"/>
+  <text class="label" x="765" y="271" text-anchor="middle">leaf A</text>
+  <text class="small" x="765" y="300" text-anchor="middle">P</text>
+
+  <rect class="box" x="965" y="240" width="220" height="78" fill="#f08df2"/>
+  <text class="label" x="1075" y="271" text-anchor="middle">leaf B</text>
+  <text class="small" x="1075" y="300" text-anchor="middle">P' = P + a⋅G</text>
+
+  <rect class="box" x="655" y="370" width="220" height="65" fill="#63f4ef"/>
+  <text class="small" x="765" y="410" text-anchor="middle">valid sig: (R, s)</text>
+
+  <path class="bad" d="M882 402 C912 385 940 385 944 387"/>
+
+  <rect class="box" x="965" y="370" width="220" height="65" fill="#ffcccc"/>
+  <text class="small" x="1075" y="410" text-anchor="middle">forge s' = s + a⋅e</text>
+
+  <text class="tiny" x="723" y="348">control block A</text>
+  <text class="tiny" x="1033" y="348">control block B</text>
+
+  <text class="small" x="920" y="462" text-anchor="middle">
+    Without the path in the challenge,
+  </text>
+  <text class="small" x="920" y="490" text-anchor="middle">
+    related EC leaves in the same tree
+  </text>
+  <text class="small" x="920" y="518" text-anchor="middle">
+    can share the same challenge <tspan font-weight="700">e</tspan>.
+  </text>
+
+  <rect class="box" x="670" y="535" width="500" height="75" fill="#fff830"/>
+  <text class="small" x="700" y="566">Fix:</text>
+  <text class="formula" x="920" y="596" text-anchor="middle">e = H(R || q || H(control block) || m)</text>
+</svg>

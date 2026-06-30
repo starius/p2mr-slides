@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640">
+  <defs>
+    <marker id="arrow" viewBox="0 0 32 18" refX="5" refY="9" markerWidth="32" markerHeight="18" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 3 L 32 9 L 0 15 z" fill="#111"/>
+    </marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; fill: #111; }
+      .box { stroke: #111; stroke-width: 3; rx: 5; }
+      .op { font-size: 30px; font-weight: 700; }
+      .small { font-size: 22px; }
+      .muted { fill: #777; font-size: 23px; }
+      .arrow { stroke: #111; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .thin { stroke: #111; stroke-width: 3; fill: none; }
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#eeeeee"/>
+
+  <rect class="box" x="50" y="70" width="170" height="70" fill="#fff830"/>
+  <text class="op" x="135" y="115" text-anchor="middle">Q</text>
+  <text class="op" x="250" y="115">=</text>
+  <rect class="box" x="300" y="70" width="170" height="70" fill="#74ff00"/>
+  <text class="op" x="385" y="115" text-anchor="middle">P</text>
+  <text class="op" x="500" y="115">+</text>
+  <rect class="box" x="550" y="70" width="170" height="70" fill="#f08df2"/>
+  <text class="op" x="635" y="115" text-anchor="middle">t⋅G</text>
+
+  <path class="arrow" d="M635 265 V174"/>
+  <rect class="box" x="500" y="265" width="270" height="72" fill="#ffffff"/>
+  <text class="small" x="635" y="310" text-anchor="middle">t = H(P || script_root)</text>
+
+  <path class="arrow" d="M635 410 V364"/>
+  <rect class="box" x="520" y="410" width="230" height="62" fill="#fff830"/>
+  <text class="small" x="635" y="450" text-anchor="middle">script_root</text>
+
+  <path class="arrow" d="M635 555 V499"/>
+  <rect class="box" x="390" y="555" width="170" height="55" fill="#ffffff"/>
+  <text class="small" x="475" y="590" text-anchor="middle">Script A</text>
+  <rect class="box" x="710" y="555" width="170" height="55" fill="#ffffff"/>
+  <text class="small" x="795" y="590" text-anchor="middle">Script B</text>
+  <path class="thin" d="M475 555 C475 515 635 515 635 472"/>
+  <path class="thin" d="M795 555 C795 515 635 515 635 472"/>
+
+  <rect class="box" x="815" y="75" width="320" height="80" fill="#fff830"/>
+  <text class="small" x="975" y="108" text-anchor="middle">scriptPubKey</text>
+  <text class="op" x="975" y="142" text-anchor="middle">OP_1  Q</text>
+
+  <path class="arrow" d="M220 105 C350 185 620 205 793 125"/>
+
+  <rect class="box" x="815" y="255" width="320" height="80" fill="#74ff00"/>
+  <text class="small" x="975" y="288" text-anchor="middle">key spend witness</text>
+  <text class="op" x="975" y="322" text-anchor="middle">signature</text>
+
+  <path class="arrow" d="M385 145 C435 240 610 295 791 295"/>
+  <text class="muted" x="650" y="245" transform="rotate(18 650 245)">cheap happy path</text>
+
+  <text class="muted" x="105" y="190">Output key Q is an EC public key visible in the UTXO.</text>
+</svg>

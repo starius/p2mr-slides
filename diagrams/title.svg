@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640">
+  <defs>
+    <marker id="arrow" viewBox="0 0 32 18" refX="5" refY="9" markerWidth="32" markerHeight="18" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 3 L 32 9 L 0 15 z" fill="#111"/>
+    </marker>
+    <marker id="arrow-small" viewBox="0 0 32 18" refX="5" refY="9" markerWidth="25" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 3 L 32 9 L 0 15 z" fill="#111"/>
+    </marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; fill: #111; }
+      .box { stroke: #111; stroke-width: 3; rx: 5; }
+      .train { stroke: #111; stroke-width: 3; }
+      .dashed { stroke: #777; stroke-width: 3; stroke-dasharray: 8 7; rx: 5; fill: #dddddd; }
+      .label { font-size: 25px; font-weight: 700; }
+      .small { font-size: 20px; }
+      .tiny { font-size: 17px; fill: #666; }
+      .muted { font-size: 20px; fill: #777; }
+      .arrow { stroke: #111; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .arrow-small { stroke: #111; stroke-width: 4; fill: none; marker-end: url(#arrow-small); }
+      .thin { stroke: #111; stroke-width: 3; fill: none; }
+      .dashline { stroke: #777; stroke-width: 3; stroke-dasharray: 8 8; fill: none; }
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#eeeeee"/>
+
+  <text class="label" x="125" y="46">P2MR scriptPubKey</text>
+  <rect class="train" x="95" y="60" width="120" height="60" fill="#ffffff"/>
+  <text class="label" x="155" y="98" text-anchor="middle">OP_2</text>
+  <rect class="train" x="215" y="60" width="120" height="60" fill="#fff830"/>
+  <text class="label" x="275" y="98" text-anchor="middle">q</text>
+
+  <rect class="box" x="495" y="52" width="170" height="75" fill="#fff830"/>
+  <text class="label" x="580" y="87" text-anchor="middle">q</text>
+  <text class="tiny" x="580" y="114" text-anchor="middle">Merkle root</text>
+  <path class="arrow" d="M335 90 H471"/>
+
+  <path class="thin" d="M580 128 V168"/>
+  <path class="thin" d="M580 168 C505 205 430 230 365 268"/>
+  <path class="dashline" d="M580 168 C745 178 960 190 1045 218"/>
+  <path class="thin" d="M365 268 C315 285 270 300 235 325"/>
+  <path class="thin" d="M365 268 C500 280 735 300 790 325"/>
+  <rect class="dashed" x="980" y="218" width="130" height="55"/>
+  <text class="tiny" x="1045" y="252" text-anchor="middle">other paths</text>
+
+  <line x1="620" y1="375" x2="620" y2="595" stroke="#777" stroke-width="3" stroke-dasharray="9 8"/>
+
+  <rect x="30" y="315" width="170" height="68" fill="#eeeeee"/>
+  <text class="small" x="115" y="343" text-anchor="middle" font-weight="700">before:</text>
+  <text class="small" x="115" y="370" text-anchor="middle" font-weight="700">tapscript leaf</text>
+  <rect class="train" x="205" y="325" width="85" height="58" fill="#ffffff"/>
+  <text class="small" x="247" y="361" text-anchor="middle">OP_32</text>
+  <rect class="train" x="290" y="325" width="115" height="58" fill="#74ff00"/>
+  <text class="small" x="347" y="361" text-anchor="middle">P</text>
+  <rect class="train" x="405" y="325" width="155" height="58" fill="#ffffff"/>
+  <text x="482" y="361" text-anchor="middle" font-size="17">OP_CHECKSIG</text>
+
+  <rect x="925" y="315" width="240" height="68" fill="#eeeeee"/>
+  <text class="small" x="1045" y="343" text-anchor="middle" font-weight="700">after:</text>
+  <text class="small" x="1045" y="370" text-anchor="middle" font-weight="700">scriptless EC leaf</text>
+  <rect class="train" x="670" y="325" width="240" height="58" fill="#f08df2"/>
+  <text class="small" x="790" y="361" text-anchor="middle">recoverable EC leaf</text>
+
+  <rect class="train" x="145" y="430" width="145" height="58" fill="#63f4ef"/>
+  <text class="small" x="217" y="466" text-anchor="middle">signature</text>
+  <rect class="train" x="290" y="430" width="145" height="58" fill="#74ff00"/>
+  <text class="small" x="362" y="466" text-anchor="middle">leaf script</text>
+  <rect class="train" x="435" y="430" width="150" height="58" fill="#ffb45c"/>
+  <text class="small" x="510" y="466" text-anchor="middle">control</text>
+  <text class="label" x="365" y="525" text-anchor="middle">witness before</text>
+
+  <rect class="train" x="650" y="430" width="145" height="58" fill="#63f4ef"/>
+  <text class="small" x="722" y="466" text-anchor="middle">signature</text>
+  <rect class="train" x="795" y="430" width="150" height="58" fill="#ffb45c"/>
+  <text class="small" x="870" y="466" text-anchor="middle">control</text>
+  <text class="label" x="790" y="525" text-anchor="middle">witness after</text>
+
+  <path d="M205 383 L560 383 L435 430 L290 430 Z" fill="#74ff00" fill-opacity="0.14"/>
+  <path class="thin" d="M205 383 L290 430"/>
+  <path class="thin" d="M560 383 L435 430"/>
+  <path class="arrow-small" d="M790 385 V409"/>
+
+  <rect class="dashed" x="740" y="555" width="190" height="54"/>
+  <text class="small" x="835" y="589" text-anchor="middle">script element</text>
+  <line x1="750" y1="560" x2="920" y2="604" stroke="#777" stroke-width="4"/>
+  <line x1="920" y1="560" x2="750" y2="604" stroke="#777" stroke-width="4"/>
+  <text class="muted" x="1032" y="577" text-anchor="middle">removed</text>
+  <text class="muted" x="1032" y="604" text-anchor="middle">from witness</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640">
+  <style>
+    text { font-family: DejaVu Sans, Arial, sans-serif; fill: #111; }
+    .box { stroke: #111; stroke-width: 3; rx: 5; }
+    .label { font-size: 25px; font-weight: 700; }
+    .small { font-size: 21px; }
+    .tiny { font-size: 18px; fill: #666; }
+    .num { font-size: 34px; font-weight: 700; }
+  </style>
+  <rect width="1200" height="640" fill="#eeeeee"/>
+
+  <text class="label" x="80" y="70">Depth-1 P2MR tree: EC leaf + post-quantum leaf</text>
+
+  <rect class="box" x="80" y="120" width="900" height="115" fill="#ffffff"/>
+  <text class="label" x="115" y="165">Current P2MR EC leaf</text>
+  <rect class="box" x="430" y="145" width="120" height="55" fill="#eeeeee"/>
+  <text class="small" x="490" y="180" text-anchor="middle">count 1</text>
+  <rect class="box" x="565" y="145" width="130" height="55" fill="#63f4ef"/>
+  <text class="small" x="630" y="180" text-anchor="middle">sig 65</text>
+  <rect class="box" x="710" y="145" width="140" height="55" fill="#74ff00"/>
+  <text class="small" x="780" y="180" text-anchor="middle">script 35</text>
+  <rect class="box" x="865" y="145" width="100" height="55" fill="#ffb45c"/>
+  <text class="small" x="915" y="180" text-anchor="middle">ctrl 34</text>
+  <text class="num" x="1008" y="188">135 bytes</text>
+
+  <rect class="box" x="80" y="285" width="900" height="115" fill="#ffffff"/>
+  <text class="label" x="115" y="330">Recoverable EC leaf</text>
+  <rect class="box" x="430" y="310" width="120" height="55" fill="#eeeeee"/>
+  <text class="small" x="490" y="345" text-anchor="middle">count 1</text>
+  <rect class="box" x="565" y="310" width="130" height="55" fill="#63f4ef"/>
+  <text class="small" x="630" y="345" text-anchor="middle">sig 65</text>
+  <rect class="box" x="710" y="310" width="140" height="55" fill="#dddddd" stroke-dasharray="8 6"/>
+  <text class="small" x="780" y="345" text-anchor="middle" fill="#777">script 0</text>
+  <line x1="718" y1="315" x2="842" y2="360" stroke="#777" stroke-width="4"/>
+  <line x1="842" y1="315" x2="718" y2="360" stroke="#777" stroke-width="4"/>
+  <rect class="box" x="865" y="310" width="100" height="55" fill="#ffb45c"/>
+  <text class="small" x="915" y="345" text-anchor="middle">ctrl 34</text>
+  <text class="num" x="1008" y="353">100 bytes</text>
+
+  <rect class="box" x="80" y="450" width="900" height="115" fill="#ffffff"/>
+  <text class="label" x="115" y="495">P2TR key spend</text>
+  <rect class="box" x="430" y="475" width="120" height="55" fill="#eeeeee"/>
+  <text class="small" x="490" y="510" text-anchor="middle">count 1</text>
+  <rect class="box" x="565" y="475" width="130" height="55" fill="#63f4ef"/>
+  <text class="small" x="630" y="510" text-anchor="middle">sig 65</text>
+  <text class="num" x="1008" y="518">66 bytes</text>
+
+  <text class="tiny" x="125" y="610">Saving = 35 bytes: the removed script element and its witness length byte.</text>
+</svg>

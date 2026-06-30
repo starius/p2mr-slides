@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640">
+  <defs>
+    <marker id="arrow" viewBox="0 0 32 18" refX="5" refY="9" markerWidth="32" markerHeight="18" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 3 L 32 9 L 0 15 z" fill="#111"/>
+    </marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; fill: #111; }
+      .box { stroke: #111; stroke-width: 3; rx: 5; }
+      .train { stroke: #111; stroke-width: 3; }
+      .label { font-size: 26px; font-weight: 700; }
+      .small { font-size: 21px; }
+      .tiny { font-size: 18px; fill: #666; }
+      .muted { font-size: 20px; fill: #777; }
+      .arrow { stroke: #111; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .thin { stroke: #111; stroke-width: 3; fill: none; }
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#eeeeee"/>
+
+  <text class="label" x="155" y="72" text-anchor="middle">scriptPubKey</text>
+  <rect class="train" x="70" y="90" width="110" height="62" fill="#ffffff"/>
+  <text class="label" x="125" y="130" text-anchor="middle">OP_2</text>
+  <rect class="train" x="180" y="90" width="110" height="62" fill="#fff830"/>
+  <text class="label" x="235" y="130" text-anchor="middle">q</text>
+
+  <rect class="train" x="70" y="250" width="170" height="62" fill="#63f4ef"/>
+  <text class="small" x="155" y="289" text-anchor="middle">signature</text>
+  <rect class="train" x="240" y="250" width="180" height="62" fill="#ffb45c"/>
+  <text class="small" x="330" y="289" text-anchor="middle">control</text>
+  <text class="label" x="245" y="350" text-anchor="middle">witness</text>
+
+  <text class="small" x="610" y="148" text-anchor="middle">e = H(R || q || H(control) || m)</text>
+  <rect class="box" x="475" y="185" width="270" height="105" fill="#74ff00"/>
+  <text class="label" x="610" y="226" text-anchor="middle">recover P</text>
+  <text class="small" x="610" y="262" text-anchor="middle">P = e⁻¹⋅(s⋅G - R)</text>
+
+  <rect class="box" x="545" y="355" width="130" height="62" fill="#74ff00"/>
+  <text class="label" x="610" y="395" text-anchor="middle">P</text>
+
+  <rect class="box" x="860" y="75" width="150" height="68" fill="#fff830"/>
+  <text class="label" x="935" y="118" text-anchor="middle">q'</text>
+
+  <rect class="box" x="815" y="245" width="240" height="70" fill="#ffb45c"/>
+  <text class="small" x="935" y="288" text-anchor="middle">TapBranch</text>
+
+  <rect class="box" x="735" y="395" width="205" height="70" fill="#f08df2"/>
+  <text class="small" x="837" y="423" text-anchor="middle">recoverable</text>
+  <text class="small" x="837" y="449" text-anchor="middle">EC leaf(P)</text>
+
+  <rect class="box" x="980" y="395" width="160" height="70" fill="#ffb45c"/>
+  <text class="small" x="1060" y="423" text-anchor="middle">sibling</text>
+  <text class="small" x="1060" y="449" text-anchor="middle">path</text>
+
+  <rect class="box" x="505" y="535" width="210" height="64" fill="#74ff00"/>
+  <text class="label" x="610" y="576" text-anchor="middle">q' = q</text>
+
+  <path class="arrow" d="M290 120 C360 125 420 185 454 203"/>
+  <path class="arrow" d="M155 250 C235 195 380 195 452 218"/>
+  <path class="arrow" d="M330 250 C390 208 430 225 455 241"/>
+
+  <path class="arrow" d="M610 292 V331"/>
+  <path class="arrow" d="M675 386 C705 390 710 415 715 418"/>
+
+  <path class="thin" d="M330 313 C390 520 785 555 980 465"/>
+
+  <path class="arrow" d="M837 395 C837 350 900 350 907 338"/>
+  <path class="arrow" d="M1060 395 C1060 350 970 350 963 338"/>
+  <path class="arrow" d="M935 245 V170"/>
+
+  <path class="arrow" d="M1010 110 H1160 V567 H739"/>
+  <path class="arrow" d="M235 153 V178 C170 190 45 215 45 245 V567 H481"/>
+</svg>

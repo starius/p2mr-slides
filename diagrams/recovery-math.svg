@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640">
+  <defs>
+    <marker id="arrow" viewBox="0 0 32 18" refX="5" refY="9" markerWidth="32" markerHeight="18" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 3 L 32 9 L 0 15 z" fill="#111"/>
+    </marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; fill: #111; }
+      .box { stroke: #111; stroke-width: 3; rx: 5; }
+      .big { font-size: 43px; font-weight: 700; }
+      .mid { font-size: 29px; font-weight: 700; }
+      .small { font-size: 24px; }
+      .muted { font-size: 22px; fill: #777; }
+      .arrow { stroke: #111; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#eeeeee"/>
+
+  <rect class="box" x="80" y="70" width="650" height="95" fill="#ffffff"/>
+  <text class="big" x="405" y="132" text-anchor="middle">s⋅G = R + e⋅P</text>
+  <text class="muted" x="230" y="195" text-anchor="middle">Schnorr verification equation</text>
+
+  <rect class="box" x="80" y="270" width="650" height="95" fill="#ffffff"/>
+  <text class="big" x="405" y="332" text-anchor="middle">e⋅P = s⋅G - R</text>
+
+  <rect class="box" x="80" y="440" width="650" height="95" fill="#ffffff"/>
+  <text class="big" x="405" y="502" text-anchor="middle">P = e⁻¹⋅(s⋅G - R)</text>
+  <path class="arrow" d="M405 165 V246"/>
+  <path class="arrow" d="M405 365 V416"/>
+
+  <rect class="box" x="790" y="70" width="360" height="465" fill="#ffffff"/>
+  <text class="mid" x="970" y="122" text-anchor="middle">Legend</text>
+
+  <text class="small" x="825" y="178">P — public key</text>
+  <text class="small" x="825" y="226">G — generator</text>
+  <text class="small" x="825" y="274">R — public nonce</text>
+  <text class="small" x="825" y="322">s — signature scalar</text>
+  <text class="small" x="825" y="370">e — challenge scalar</text>
+  <text class="small" x="825" y="418">e⁻¹ — inverse mod n</text>
+  <text class="small" x="825" y="466">n — curve order</text>
+
+  <text class="muted" x="405" y="590" text-anchor="middle">If e ≠ 0, the public key can be recovered from (R, s).</text>
+</svg>

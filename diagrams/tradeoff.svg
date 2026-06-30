@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300">
+  <defs>
+    <marker id="arrow" viewBox="0 0 32 18" refX="5" refY="9" markerWidth="32" markerHeight="18" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 3 L 32 9 L 0 15 z" fill="#111"/>
+    </marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; fill: #111; }
+      .box { stroke: #111; stroke-width: 3; rx: 5; }
+      .label { font-size: 26px; font-weight: 700; }
+      .small { font-size: 21px; }
+      .arrow { stroke: #111; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="300" fill="#eeeeee"/>
+
+  <rect class="box" x="70" y="85" width="260" height="90" fill="#74ff00"/>
+  <text class="label" x="200" y="122" text-anchor="middle">smaller witness</text>
+  <text class="small" x="200" y="155" text-anchor="middle">save 35 bytes</text>
+
+  <path class="arrow" d="M335 130 H481"/>
+
+  <rect class="box" x="515" y="85" width="260" height="90" fill="#fff830"/>
+  <text class="label" x="645" y="122" text-anchor="middle">same root</text>
+  <text class="small" x="645" y="155" text-anchor="middle">q still hides leaves</text>
+
+  <path class="arrow" d="M780 130 H926"/>
+
+  <rect class="box" x="960" y="85" width="170" height="90" fill="#ffb45c"/>
+  <text class="label" x="1045" y="122" text-anchor="middle">cost</text>
+  <text class="small" x="1045" y="155" text-anchor="middle">no batch</text>
+</svg>

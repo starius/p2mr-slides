@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640">
+  <defs>
+    <marker id="arrow" viewBox="0 0 32 18" refX="5" refY="9" markerWidth="32" markerHeight="18" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 3 L 32 9 L 0 15 z" fill="#111"/>
+    </marker>
+    <style>
+      text { font-family: DejaVu Sans, Arial, sans-serif; fill: #111; }
+      .box { stroke: #111; stroke-width: 3; rx: 5; }
+      .train { stroke: #111; stroke-width: 3; }
+      .label { font-size: 26px; font-weight: 700; }
+      .small { font-size: 21px; }
+      .tiny { font-size: 18px; fill: #666; }
+      .formula { font-size: 23px; font-weight: 700; }
+      .arrow { stroke: #111; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .thin { stroke: #111; stroke-width: 3; fill: none; }
+      .dash { stroke: #777; stroke-width: 3; stroke-dasharray: 8 8; fill: none; }
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#eeeeee"/>
+
+  <text class="label" x="105" y="65">BIP340 batch validation</text>
+
+  <g transform="translate(70 105)">
+    <rect class="train" x="0" y="0" width="125" height="54" fill="#63f4ef"/>
+    <text class="small" x="62" y="34" text-anchor="middle">sig₁</text>
+    <rect class="train" x="125" y="0" width="110" height="54" fill="#74ff00"/>
+    <text class="small" x="180" y="34" text-anchor="middle">P₁</text>
+    <rect class="train" x="235" y="0" width="115" height="54" fill="#ffffff"/>
+    <text class="small" x="292" y="34" text-anchor="middle">m₁</text>
+
+    <rect class="train" x="0" y="78" width="125" height="54" fill="#63f4ef"/>
+    <text class="small" x="62" y="112" text-anchor="middle">sig₂</text>
+    <rect class="train" x="125" y="78" width="110" height="54" fill="#74ff00"/>
+    <text class="small" x="180" y="112" text-anchor="middle">P₂</text>
+    <rect class="train" x="235" y="78" width="115" height="54" fill="#ffffff"/>
+    <text class="small" x="292" y="112" text-anchor="middle">m₂</text>
+
+    <rect class="train" x="0" y="156" width="125" height="54" fill="#63f4ef"/>
+    <text class="small" x="62" y="190" text-anchor="middle">sig₃</text>
+    <rect class="train" x="125" y="156" width="110" height="54" fill="#74ff00"/>
+    <text class="small" x="180" y="190" text-anchor="middle">P₃</text>
+    <rect class="train" x="235" y="156" width="115" height="54" fill="#ffffff"/>
+    <text class="small" x="292" y="190" text-anchor="middle">m₃</text>
+  </g>
+
+  <rect class="box" x="515" y="105" width="620" height="210" fill="#fff830"/>
+  <path class="arrow" d="M440 230 H491"/>
+  <text class="label" x="825" y="168" text-anchor="middle" font-size="30">one combined EC check</text>
+  <text class="formula" x="825" y="238" text-anchor="middle" font-size="27">Σ aᵢ⋅sᵢ⋅G = Σ aᵢ⋅Rᵢ + Σ aᵢ⋅eᵢ⋅Pᵢ</text>
+  <text class="tiny" x="825" y="280" text-anchor="middle" font-size="21">aᵢ — random batch coefficient</text>
+  <text class="tiny" x="825" y="307" text-anchor="middle" font-size="21">public keys Pᵢ are already known</text>
+
+  <line x1="70" y1="345" x2="1130" y2="345" stroke="#777" stroke-width="3" stroke-dasharray="9 8"/>
+
+  <text class="label" x="105" y="385">Recoverable EC leaf</text>
+
+  <g transform="translate(70 425)">
+    <rect class="train" x="0" y="0" width="145" height="54" fill="#63f4ef"/>
+    <text class="small" x="72" y="34" text-anchor="middle">sig</text>
+    <rect class="train" x="145" y="0" width="110" height="54" fill="#fff830"/>
+    <text class="small" x="200" y="34" text-anchor="middle">q</text>
+    <rect class="train" x="255" y="0" width="145" height="54" fill="#ffb45c"/>
+    <text class="small" x="327" y="34" text-anchor="middle">control</text>
+  </g>
+
+  <text class="label" x="760" y="440" text-anchor="middle">P is not known upfront,</text>
+  <text class="label" x="760" y="478" text-anchor="middle">so no validation batching</text>
+</svg>
